@@ -4,31 +4,34 @@ cd /d "%~dp0"
 
 where dotnet >nul 2>&1
 if errorlevel 1 (
-    echo ERROR: .NET SDK 10 is required to build this mod.
+    echo ERROR: A compatible .NET SDK is required to build this mod.
     set "BUILD_EXIT_CODE=1"
     goto :finish
 )
 
-dotnet --list-sdks | findstr /R "^10\." >nul
+rem The project targets net10.0. SDK 10 and SDK 11 can build this target.
+dotnet --list-sdks | findstr /R /C:"^10\." /C:"^11\." >nul
 if errorlevel 1 (
-    echo ERROR: .NET SDK 10 was not found.
+    echo ERROR: .NET SDK 10 or 11 was not found.
     set "BUILD_EXIT_CODE=1"
     goto :finish
 )
 
-rem Paths are relative to this Build.bat file. Keep the template's path layout.
-set "GAME_ROOT=..\.."
-set "HARMONY_PATH=%GAME_ROOT%\..\..\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll"
+rem Resolve paths to absolute paths before passing them to MSBuild.
+rem MSBuild resolves relative HintPath values from the project directory, not this batch file.
+for %%I in ("..\..") do set "GAME_ROOT=%%~fI"
+for %%I in ("%GAME_ROOT%\..\..\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll") do set "HARMONY_PATH=%%~fI"
 
 if not exist "%GAME_ROOT%\Assembly-CSharp.dll" (
     echo ERROR: Could not find "%GAME_ROOT%\Assembly-CSharp.dll".
-    echo Expected the RimWorld installation two levels above this mod folder.
+    echo Expected Assembly-CSharp.dll in the RimWorld installation root.
     set "BUILD_EXIT_CODE=1"
     goto :finish
 )
 
 if not exist "%GAME_ROOT%\UnityStubs.dll" (
     echo ERROR: Could not find "%GAME_ROOT%\UnityStubs.dll".
+    echo Expected UnityStubs.dll in the RimWorld installation root.
     set "BUILD_EXIT_CODE=1"
     goto :finish
 )
