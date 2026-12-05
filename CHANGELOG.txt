@@ -1,10 +1,15 @@
+v1.2.0
+- Added a bulk-open command to the AncientHatch entrance for openable containers in its existing connected pocket map.
+- Fixed GameRoot and HarmonyPath normalization for direct MSBuild/IDE builds and Build.bat.
+- Build.bat now accepts .NET SDK 10 or 11 for the net10.0 target.
+
 v1.1.0
 - Excluded PocketMapExit objects from bulk packing so the exit ladder cannot be packed, including when other mods mark all objects as packable.
 - Added bulk Hack and Open gizmos to the ancient complex exit.
 - Bulk hacking skips already hacked, locked-out, and remote-only targets.
 - Bulk opening uses the IOpenable.CanOpen check.
 - Added Korean and English translations for the new commands.
- 
+
 v1.0.0
 - Added a Pack All gizmo to the Odyssey AncientHatchExit object.
 - Added a Select All Items (Max) button beside Reset in the portal exit dialog.
