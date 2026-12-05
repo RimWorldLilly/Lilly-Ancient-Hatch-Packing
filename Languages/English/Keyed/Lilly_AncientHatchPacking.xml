@@ -19,5 +19,5 @@
   <Lilly_AHP_PackUnownedHostile_Desc>Order all packable objects with no faction ownership or hostile faction ownership across the entire currently viewed map to be hauled to the exit, regardless of stockpile, home-area, or reservation filters. Player-owned objects, pawns, portals, and exits are excluded.</Lilly_AHP_PackUnownedHostile_Desc>
   <Lilly_AHP_PackUnownedHostile_Complete>Added {0} unowned/hostile objects to the packing list.</Lilly_AHP_PackUnownedHostile_Complete>
   <Lilly_AHP_PackUnownedHostile_None>There are no unowned/hostile objects that can be packed.</Lilly_AHP_PackUnownedHostile_None>
-  <Lilly_AHP_PackUnownedHostile_NoExit>Could not find an Ancient Hatch exit on the current map.</Lilly_AHP_PackUnownedHostile_NoExit>
+  <Lilly_AHP_PackUnownedHostile_NoExit>Could not find a map portal to receive packed objects on the current map.</Lilly_AHP_PackUnownedHostile_NoExit>
 </LanguageData>
