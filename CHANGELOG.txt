@@ -1,3 +1,8 @@
+v1.8.0
+- Rebuilt the mod to provide only two maximum-selection buttons in the Dialog_EnterPortal window.
+- Added separate maximum selection for non-pawn items and Pawn-category entries (humans, animals, mechanoids, etc.).
+- Removed ancient hatch entrance/exit gizmos and all bulk pack, hack, and open functionality.
+
 v1.7.0
 - Moved the Architect > Orders bulk pack command into the standalone Lilly Bulk Pack & Hack mod.
 - Removed the Architect bulk-pack designator and registration patch from this mod to prevent duplicate commands.

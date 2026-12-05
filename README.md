@@ -1,32 +1,29 @@
 # Lilly Ancient Hatch Packing
 
-RimWorld 1.7용 모드입니다. Odyssey의 고대 저장고 입구/출구와 포털 이탈 선택 창을 편리하게 사용할 수 있도록 합니다.
+RimWorld 1.7 / Odyssey용 모드입니다.
 
 ## 기능
 
-- 고대 저장고 출구 객체에 일괄 포장 명령을 추가합니다. 바닐라 Dialog_EnterPortal의 대상 수집 및 승인 절차를 재사용해 이동 가능한 림과 물품을 최대치로 지정하고 운반을 시작합니다.
-- 다른 모드가 모든 객체를 포장 가능하게 만들더라도 PocketMapExit 출구 객체는 포장 목록에서 제외합니다. 출구 사다리는 포장되지 않습니다.
-- 출구 객체에 일괄 해킹 명령을 추가합니다. 현재 고대 저장고 지역에서 아직 해킹되지 않았고 잠금 상태가 아니며 원격 전용이 아닌 해킹 가능 객체를 즉시 해킹합니다.
-- 출구 객체에 일괄 열기 명령을 추가합니다. 현재 고대 저장고 지역에서 IOpenable.CanOpen이 참인 객체를 모두 엽니다.
-- 고대 저장고 입구 객체에 연결 지역 보관함 일괄 열기 명령을 추가합니다. 입구에 연결된 기존 포켓 맵에서 열 수 있는 보관함과 객체를 엽니다. 포켓 맵이 아직 없으면 새로 생성하지 않습니다.
-- Dialog_EnterPortal 하단의 초기화 버튼 오른쪽에 모든 물품 최대 선택 버튼을 추가합니다. 이 버튼은 림 선택을 변경하지 않고 물품만 최대치로 선택합니다.
+고대 저장고 이탈 창(`Dialog_EnterPortal`) 하단의 초기화 버튼 오른쪽에 최대치 선택 버튼 두 개를 추가합니다.
 
-## 보관함 열기 기준
+- **모든 물품 최대치**: 폰(Pawn)이 아닌 전송 항목을 각각 전송 가능한 최대 수량으로 설정합니다.
+- **사람·동물 최대치**: 사람, 동물, 메카노이드 등 `ThingCategory.Pawn`에 속하는 폰 항목을 각각 전송 가능한 최대 수량으로 설정합니다.
 
-Building_Casket 및 Building_Crate 계열처럼 IOpenable을 구현하고 CanOpen이 참인 객체만 엽니다. 해킹이 필요한 보관함은 먼저 일괄 해킹을 실행해야 열 수 있습니다. 일반 장식용 폐허나 단순 저장 구조물처럼 열기 API가 없는 객체는 열기 대상이 아닙니다.
+두 버튼은 서로의 선택 상태를 변경하지 않습니다. 기존 바닐라 초기화 버튼은 그대로 유지합니다.
+
+## 제외된 기능
+
+이 모드는 위 두 버튼 기능만 제공합니다. 고대 저장고 입구/출구 Gizmo, 일괄 포장, 일괄 해킹, 일괄 열기 및 연결 지역 보관함 관련 기능은 포함하지 않습니다.
 
 ## 빌드
 
-모드 루트에서 Build.bat을 실행합니다.
+모드 루트에서 `Build.bat`을 실행합니다.
 
-- 대상 프레임워크: net10.0
-- 지원 SDK: .NET SDK 10 또는 11
-- 게임 DLL: RimWorld 설치 루트의 Assembly-CSharp.dll
-- Unity 참조: RimWorld 설치 루트의 UnityStubs.dll
-- Harmony: Workshop의 Harmony 3.0 / 1.7 Assemblies 경로
-- 프로젝트: Source/Mod.csproj
-- 출력: Assemblies/LillyAncientHatchPacking.dll
+- 대상 프레임워크: `net10.0`
+- 프로젝트: `Source/Mod.csproj`
+- 출력: `Assemblies/LillyAncientHatchPacking.dll`
+- 게임 DLL: RimWorld 설치 루트의 `Assembly-CSharp.dll`
+- Unity 참조: RimWorld 설치 루트의 `UnityStubs.dll`
+- Harmony: Workshop `2009463077/1.7/Assemblies/0Harmony.dll`
 
-Build.bat은 MSBuild에 넘길 게임 및 Harmony 경로를 절대경로로 정규화합니다. 프로젝트를 IDE에서 직접 빌드할 때도 Mod.csproj가 현재 프로젝트 위치를 기준으로 경로를 계산합니다.
-
-> Architect > Orders의 독립형 `일괄 포장` 및 `일괄 해킹` 명령은 별도 모드(PackageId: `lilly.bulkpackhack`)로 분리되었습니다. 이 저장소는 고대 저장고 객체에 붙는 기존 Gizmo 기능을 유지합니다.
+게임 DLL 경로는 RimWorld 설치 루트를 기준으로 사용하며 `RimWorldWin64_Data/Managed`를 기본 경로로 사용하지 않습니다.

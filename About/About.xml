@@ -18,6 +18,6 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description>Odyssey 고대 저장고 입구/출구의 일괄 포장, 해킹, 열기 및 연결 지역 보관함 일괄 열기를 추가합니다.</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.7.0</modVersion>
+  <description>고대 저장고 이탈 창에서 모든 물품 또는 사람·동물 등 폰 계열을 최대 수량으로 선택하는 버튼 두 개를 추가합니다.</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.8.0</modVersion>
 </ModMetaData>

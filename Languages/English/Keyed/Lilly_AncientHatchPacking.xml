@@ -1,18 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <Lilly_AHP_PackAll>Pack All</Lilly_AHP_PackAll>
-  <Lilly_AHP_PackAll_Desc>Select all available pawns and items at their maximum and start hauling them to the exit. The exit ladder itself is never packed.</Lilly_AHP_PackAll_Desc>
-  <Lilly_AHP_SelectAllItemsMax>Select All Items (Max)</Lilly_AHP_SelectAllItemsMax>
-  <Lilly_AHP_PackingStarted>Hauling for all available targets has started.</Lilly_AHP_PackingStarted>
-  <Lilly_AHP_HackAll>Hack All</Lilly_AHP_HackAll>
-  <Lilly_AHP_HackAll_Desc>Instantly hack hackable objects in the current ancient complex. Already hacked, locked-out, and remote-only targets are skipped.</Lilly_AHP_HackAll_Desc>
-  <Lilly_AHP_HackAll_Complete>Hacked {0} objects.</Lilly_AHP_HackAll_Complete>
-  <Lilly_AHP_HackAll_None>There are no objects that can be hacked.</Lilly_AHP_HackAll_None>
-  <Lilly_AHP_OpenAll>Open All</Lilly_AHP_OpenAll>
-  <Lilly_AHP_OpenAll_Desc>Open every object that can currently be opened in the ancient complex.</Lilly_AHP_OpenAll_Desc>
-  <Lilly_AHP_OpenAll_ConnectedStorage>Open Connected Storage</Lilly_AHP_OpenAll_ConnectedStorage>
-  <Lilly_AHP_OpenAll_ConnectedStorage_Desc>Open all crates and containers that can be opened in the area connected to this ancient hatch.</Lilly_AHP_OpenAll_ConnectedStorage_Desc>
-  <Lilly_AHP_OpenAll_NoPocketMap>The connected storage area has not been generated or no longer exists.</Lilly_AHP_OpenAll_NoPocketMap>
-  <Lilly_AHP_OpenAll_Complete>Opened {0} objects.</Lilly_AHP_OpenAll_Complete>
-  <Lilly_AHP_OpenAll_None>There are no objects that can be opened.</Lilly_AHP_OpenAll_None>
+  <Lilly_AHP_SelectAllItemsMax>All Items (Max)</Lilly_AHP_SelectAllItemsMax>
+  <Lilly_AHP_SelectAllPawnsMax>People &amp; Animals (Max)</Lilly_AHP_SelectAllPawnsMax>
 </LanguageData>
