@@ -11,8 +11,8 @@
 2. AncientHatch.GetGizmos Postfix에서 defName == "AncientHatch"인 입구 객체에 연결 지역 보관함 일괄 열기 Gizmo를 추가한다.
 3. DesignationCategoryDef.ResolveReferences Prefix에서 defName == "Orders"인 Architect 명령 분류의 specialDesignatorClasses에 Designator_PackUnownedHostile을 추가한다. 그러면 바닐라 ResolveDesignators가 해당 버튼을 Architect > Orders에 생성한다.
 4. Designator_PackUnownedHostile.ProcessInput은 기본 도구 선택 동작을 하지 않고 즉시 PortalPackingUtility.PackUnownedAndHostileObjects(Find.CurrentMap)를 실행한다.
-5. Architect 일괄 포장은 현재 맵의 AncientHatchExit PocketMapExit를 찾아 Dialog_EnterPortal을 생성한다. 포털 후보 목록에 다른 모드가 추가한 객체는 보존하고, Pawn/MapPortal/PocketMapExit를 제거한 다음 무소유 또는 플레이어에게 적대적인 세력 소유 객체만 남긴다.
-6. 기존 후보 외에도 ThingDef.EverHaulable이고 Faction이 null이거나 Faction.HostileTo(Faction.OfPlayer)인 맵상의 객체를 후보에 추가한다. 플레이어 소유/우호 세력 객체는 제외하며, Pawn은 포함하지 않는다.
+5. Architect 일괄 포장은 버튼을 누른 시점의 Find.CurrentMap에서 AncientHatchExit PocketMapExit를 찾는다. 이 출구는 해당 맵에서 포장 작업을 접수하는 데 필요하다. Dialog_EnterPortal의 기존 후보는 다른 모드가 추가한 특수 포장 대상 및 기존 대기 항목을 보존하는 보조 자료로만 사용하고, 바닐라 후보 범위로 최종 대상을 제한하지 않는다.
+6. map.listerThings.AllThings를 직접 순회해 ThingDef.EverHaulable인 현재 맵의 모든 객체를 검색한다. 저장 구역/홈 영역/예약 여부의 바닐라 후보 필터를 적용하지 않는다. Faction이 null이거나 Faction.HostileTo(Faction.OfPlayer)인 객체만 남기며, 플레이어 소유/우호 세력 객체, Pawn, MapPortal, PocketMapExit는 제외한다. 기존 Dialog 후보에 다른 모드가 추가한 대상은 위 조건을 통과하면 함께 보존한다.
 7. 각 TransferableOneWay를 최대치로 조정한 후 바닐라 Dialog_EnterPortal.TryAccept를 실행해 출구의 포장 대기 목록과 운반 작업을 갱신한다.
 8. 입구의 보관함 일괄 열기는 AncientHatch.PocketMap으로 이미 연결된 포켓 맵만 가져온다. MapPortal.GetOtherMap()은 맵을 새로 생성할 수 있으므로 사용하지 않는다.
 9. 두 위치의 일괄 열기는 공통 메서드를 사용한다. 지정한 맵의 listerThings.AllThings 스냅샷에서 IOpenable을 구현하고 CanOpen == true인 객체에 Open()을 호출한다. Building_Casket 및 Building_Crate 계열 보관함을 포함한다.
