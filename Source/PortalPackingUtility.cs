@@ -95,6 +95,188 @@ namespace Lilly.AncientHatchPacking
             }
         }
 
+
+        /// <summary>
+        /// Architect > Orders에서 현재 맵의 무소유/적대 세력 소유 포장 가능 객체만 출구로 보낸다.
+        /// </summary>
+        public static void PackUnownedAndHostileObjects(Map map)
+        {
+            if (map == null)
+            {
+                Messages.Message(
+                    "Lilly_AHP_PackUnownedHostile_NoExit".Translate(),
+                    MessageTypeDefOf.RejectInput,
+                    false);
+                return;
+            }
+
+            PocketMapExit exit = map.listerThings.AllThings
+                .OfType<PocketMapExit>()
+                .FirstOrDefault(candidate =>
+                    candidate.Spawned &&
+                    candidate.Map == map &&
+                    candidate.def != null &&
+                    candidate.def.defName == "AncientHatchExit");
+
+            if (exit == null)
+            {
+                Messages.Message(
+                    "Lilly_AHP_PackUnownedHostile_NoExit".Translate(),
+                    MessageTypeDefOf.RejectInput,
+                    false);
+                return;
+            }
+
+            if (TransferablesField == null || CalculateTransferablesMethod == null || TryAcceptMethod == null)
+            {
+                Log.Error("[Lilly Ancient Hatch Packing] Could not find Dialog_EnterPortal members required for Architect bulk packing.");
+                return;
+            }
+
+            try
+            {
+                Dialog_EnterPortal dialog = new Dialog_EnterPortal(exit);
+                CalculateTransferablesMethod.Invoke(dialog, null);
+
+                var transferables = TransferablesField.GetValue(dialog) as List<TransferableOneWay>;
+                if (transferables == null)
+                {
+                    Log.Error("[Lilly Ancient Hatch Packing] Dialog_EnterPortal did not create its transferable list.");
+                    return;
+                }
+
+                // 다른 모드가 이미 포털 포장 후보에 추가한 무소유/적대 객체를 우선 보존한다.
+                HashSet<Thing> packTargets = new HashSet<Thing>();
+                foreach (TransferableOneWay transferable in transferables)
+                {
+                    if (transferable == null || transferable.things == null)
+                    {
+                        continue;
+                    }
+
+                    foreach (Thing thing in transferable.things)
+                    {
+                        if (IsUnownedOrHostilePackTarget(thing, map))
+                        {
+                            packTargets.Add(thing);
+                        }
+                    }
+                }
+
+                // 바닐라 후보 목록에서 빠진 무소유/적대 객체도 EverHaulable이면 추가한다.
+                foreach (Thing thing in map.listerThings.AllThings.ToList())
+                {
+                    if (thing != null &&
+                        thing.def != null &&
+                        thing.def.EverHaulable &&
+                        IsUnownedOrHostilePackTarget(thing, map))
+                    {
+                        packTargets.Add(thing);
+                    }
+                }
+
+                // Pawn, 플레이어 소유/우호 세력 소유 객체, 포털 및 출구는 후보에서 제거한다.
+                for (int i = transferables.Count - 1; i >= 0; i--)
+                {
+                    TransferableOneWay transferable = transferables[i];
+                    if (transferable == null || transferable.things == null)
+                    {
+                        transferables.RemoveAt(i);
+                        continue;
+                    }
+
+                    transferable.things.RemoveAll(thing => !packTargets.Contains(thing));
+                    if (!transferable.HasAnyThing)
+                    {
+                        transferables.RemoveAt(i);
+                    }
+                }
+
+                // 모드가 허용한 무소유/적대 객체를 바닐라 Transferable 방식으로 추가한다.
+                foreach (Thing thing in packTargets)
+                {
+                    TransferableOneWay transferable =
+                        TransferableUtility.TransferableMatching<TransferableOneWay>(
+                            thing,
+                            transferables,
+                            TransferAsOneMode.PodsOrCaravanPacking);
+
+                    if (transferable == null)
+                    {
+                        transferable = new TransferableOneWay();
+                        transferables.Add(transferable);
+                    }
+
+                    if (!transferable.things.Contains(thing))
+                    {
+                        transferable.things.Add(thing);
+                    }
+                }
+
+                for (int i = transferables.Count - 1; i >= 0; i--)
+                {
+                    TransferableOneWay transferable = transferables[i];
+                    if (transferable == null || !transferable.HasAnyThing)
+                    {
+                        transferables.RemoveAt(i);
+                        continue;
+                    }
+
+                    transferable.AdjustTo(transferable.GetMaximumToTransfer());
+                }
+
+                if (packTargets.Count == 0 || !transferables.Any(transferable => transferable.HasAnyThing))
+                {
+                    Messages.Message(
+                        "Lilly_AHP_PackUnownedHostile_None".Translate(),
+                        exit,
+                        MessageTypeDefOf.RejectInput,
+                        false);
+                    return;
+                }
+
+                object accepted = TryAcceptMethod.Invoke(dialog, null);
+                if (accepted is bool success && success)
+                {
+                    SoundDefOf.Tick_High.PlayOneShotOnCamera(null);
+                    Messages.Message(
+                        "Lilly_AHP_PackUnownedHostile_Complete".Translate(packTargets.Count),
+                        exit,
+                        MessageTypeDefOf.PositiveEvent,
+                        false);
+                }
+            }
+            catch (TargetInvocationException exception)
+            {
+                Exception cause = exception.InnerException ?? exception;
+                Log.Error("[Lilly Ancient Hatch Packing] Architect bulk packing failed: " + cause);
+            }
+            catch (Exception exception)
+            {
+                Log.Error("[Lilly Ancient Hatch Packing] Architect bulk packing failed: " + exception);
+            }
+        }
+
+        /// <summary>
+        /// 무소유 또는 플레이어에게 적대적인 세력이 소유한 포장 가능 비-Pawn 객체인지 확인한다.
+        /// </summary>
+        private static bool IsUnownedOrHostilePackTarget(Thing thing, Map map)
+        {
+            if (thing == null ||
+                thing.Destroyed ||
+                !thing.Spawned ||
+                thing.Map != map ||
+                thing is Pawn ||
+                thing is MapPortal ||
+                thing is PocketMapExit ||
+                thing.def == null)
+            {
+                return false;
+            }
+
+            return thing.Faction == null || thing.Faction.HostileTo(Faction.OfPlayer);
+        }
+
         /// <summary>
         /// 현재 포켓 맵에 있는 일반 해킹 가능 객체를 즉시 해킹한다.
         /// 이미 해킹되었거나 잠금 상태이거나 원격 전용인 객체는 제외한다.
