@@ -5,7 +5,7 @@ using Verse;
 namespace Lilly.AncientHatchPacking
 {
     /// <summary>
-    /// Architect > Orders에서 현재 고대 저장고 포켓 맵의 무소유/적대 세력 물품을 일괄 포장한다.
+    /// Architect > Orders에서 현재 보고 있는 맵 전체의 무소유/적대 세력 포장 가능 객체를 일괄 포장한다.
     /// </summary>
     public sealed class Designator_PackUnownedHostile : Designator
     {
