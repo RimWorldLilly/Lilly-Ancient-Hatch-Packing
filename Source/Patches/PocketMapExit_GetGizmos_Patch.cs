@@ -44,7 +44,7 @@ namespace Lilly.AncientHatchPacking.Patches
             {
                 defaultLabel = "Lilly_AHP_PackAll".Translate(),
                 defaultDesc = "Lilly_AHP_PackAll_Desc".Translate(),
-                defaultIcon = exit.def.uiIcon,
+                icon = exit.def.uiIcon,
                 action = () => PortalPackingUtility.PackEverything(exit)
             };
 
@@ -52,7 +52,7 @@ namespace Lilly.AncientHatchPacking.Patches
             {
                 defaultLabel = "Lilly_AHP_HackAll".Translate(),
                 defaultDesc = "Lilly_AHP_HackAll_Desc".Translate(),
-                defaultIcon = HackIcon,
+                icon = HackIcon,
                 action = () => PortalPackingUtility.HackEverything(exit)
             };
 
@@ -60,7 +60,7 @@ namespace Lilly.AncientHatchPacking.Patches
             {
                 defaultLabel = "Lilly_AHP_OpenAll".Translate(),
                 defaultDesc = "Lilly_AHP_OpenAll_Desc".Translate(),
-                defaultIcon = OpenIcon,
+                icon = OpenIcon,
                 action = () => PortalPackingUtility.OpenEverything(exit)
             };
         }
