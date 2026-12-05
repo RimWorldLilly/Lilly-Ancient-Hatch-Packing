@@ -16,7 +16,7 @@
   <Lilly_AHP_OpenAll_Complete>{0}개의 객체를 열었습니다.</Lilly_AHP_OpenAll_Complete>
   <Lilly_AHP_OpenAll_None>열 수 있는 객체가 없습니다.</Lilly_AHP_OpenAll_None>
   <Lilly_AHP_PackUnownedHostile>일괄 포장</Lilly_AHP_PackUnownedHostile>
-  <Lilly_AHP_PackUnownedHostile_Desc>현재 지역에서 소유권이 없거나 적대 세력이 소유한 포장 가능 물체를 모두 출구로 운반하도록 지정합니다. 플레이어 소유 물체와 림, 포털/출구는 제외합니다.</Lilly_AHP_PackUnownedHostile_Desc>
+  <Lilly_AHP_PackUnownedHostile_Desc>현재 보고 있는 맵 전체에서 저장 구역, 홈 영역 및 예약 여부와 관계없이 소유권이 없거나 적대 세력이 소유한 포장 가능 물체를 출구로 운반하도록 지정합니다. 플레이어 소유 물체와 림, 포털/출구는 제외합니다.</Lilly_AHP_PackUnownedHostile_Desc>
   <Lilly_AHP_PackUnownedHostile_Complete>{0}개의 무소유/적대 객체를 포장 대상으로 지정했습니다.</Lilly_AHP_PackUnownedHostile_Complete>
   <Lilly_AHP_PackUnownedHostile_None>포장할 수 있는 무소유/적대 객체가 없습니다.</Lilly_AHP_PackUnownedHostile_None>
   <Lilly_AHP_PackUnownedHostile_NoExit>현재 지역에서 고대 저장고 출구를 찾을 수 없습니다.</Lilly_AHP_PackUnownedHostile_NoExit>
