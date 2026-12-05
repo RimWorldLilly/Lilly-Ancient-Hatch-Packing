@@ -18,6 +18,11 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description>고대 저장고 이탈 창에서 모든 물품 또는 사람·동물 등 폰 계열을 최대 수량으로 선택하는 버튼 두 개를 추가합니다.</description>
+  <description>오디세이 고대 저장고 이탈 창의 초기화 버튼 오른쪽에 최대 수량 선택 버튼 2개를 추가합니다.
+
+- 모든 물품 최대치: 사람·동물·메카노이드 등 폰(Pawn) 계열을 제외한 물품을 각 항목별 최대 전송 수량으로 설정합니다.
+- 사람·동물 최대치: 사람, 동물, 메카노이드 등 폰(Pawn)으로 분류되는 항목을 각 항목별 최대 전송 수량으로 설정합니다.
+
+각 버튼은 해당 분류에만 적용되며, 기존 초기화 버튼과 다른 분류의 선택 상태는 변경하지 않습니다. 이 모드는 최대 수량 선택 기능만 제공하며, 고대 저장고의 일괄 포장·해킹·열기 기능은 포함하지 않습니다.</description>
   <modVersion IgnoreIfNoMatchingField="True">1.8.0</modVersion>
 </ModMetaData>
