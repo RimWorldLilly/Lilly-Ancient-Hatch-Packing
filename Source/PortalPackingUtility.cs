@@ -127,7 +127,7 @@ namespace Lilly.AncientHatchPacking
                 return;
             }
 
-            if (TransferablesField == null || TryAcceptMethod == null)
+            if (TransferablesField == null || CalculateTransferablesMethod == null || TryAcceptMethod == null)
             {
                 Log.Error("[Lilly Ancient Hatch Packing] Could not find Dialog_EnterPortal members required for Architect bulk packing.");
                 return;
@@ -135,13 +135,41 @@ namespace Lilly.AncientHatchPacking
 
             try
             {
-                // 바닐라 CalculateAndRecacheTransferables는 AllReachableColonyItems를 사용하므로
-                // 홈 영역/예약 등 바닐라 후보 필터를 거치지 않고 현재 맵 전체를 직접 조사한다.
+                // 바닐라 및 다른 모드가 추가한 후보를 보조로 읽되, 이 목록만으로 대상을 제한하지 않는다.
                 Dialog_EnterPortal dialog = new Dialog_EnterPortal(exit);
+                CalculateTransferablesMethod.Invoke(dialog, null);
+
+                var calculatedTransferables = TransferablesField.GetValue(dialog) as List<TransferableOneWay>;
+                if (calculatedTransferables == null)
+                {
+                    Log.Error("[Lilly Ancient Hatch Packing] Dialog_EnterPortal did not create its transferable list.");
+                    return;
+                }
+
+                // 바닐라의 제한된 후보 목록을 직접 수정하지 않고, 새 목록을 만들어 최종 후보를 구성한다.
                 List<TransferableOneWay> transferables = new List<TransferableOneWay>();
                 TransferablesField.SetValue(dialog, transferables);
 
                 HashSet<Thing> packTargets = new HashSet<Thing>();
+
+                // 다른 모드가 별도로 포장 가능하게 만든 객체와 기존 포장 대기 대상을 보존한다.
+                foreach (TransferableOneWay original in calculatedTransferables)
+                {
+                    if (original == null || original.things == null)
+                    {
+                        continue;
+                    }
+
+                    foreach (Thing thing in original.things)
+                    {
+                        if (IsUnownedOrHostilePackTarget(thing, map))
+                        {
+                            packTargets.Add(thing);
+                        }
+                    }
+                }
+
+                // 현재 맵 전체를 직접 검색한다. 저장 구역, 홈 영역, 예약 여부에 따른 바닐라 후보 제한을 적용하지 않는다.
                 foreach (Thing thing in map.listerThings.AllThings.ToList())
                 {
                     if (thing != null &&
@@ -153,7 +181,7 @@ namespace Lilly.AncientHatchPacking
                     }
                 }
 
-                // 현재 맵에서 발견한 모든 포장 가능 대상을 바닐라 Transferable 형식으로 묶는다.
+                // 모든 후보를 바닐라 Transferable 형식으로 묶는다.
                 foreach (Thing thing in packTargets)
                 {
                     TransferableOneWay transferable =
