@@ -18,6 +18,6 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description>고대 저장고 출구의 일괄 포장, 일괄 해킹, 일괄 열기와 이탈 창의 물품 최대 선택 기능을 추가합니다.</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.1.0</modVersion>
+  <description>고대 저장고의 일괄 포장, 해킹, 열기와 연결된 지역 보관함 일괄 열기, 이탈 창의 물품 최대 선택 기능을 추가합니다.</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.2.0</modVersion>
 </ModMetaData>
