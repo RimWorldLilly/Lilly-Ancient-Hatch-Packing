@@ -18,6 +18,6 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description>고대 저장고의 일괄 포장, 해킹, 열기와 연결된 지역 보관함 일괄 열기, 현재 맵의 MapPortal을 이용해 저장 구역 제한 없이 무소유/적대 객체를 포장하는 Architect 명령을 추가합니다.</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.6.0</modVersion>
+  <description>Odyssey 고대 저장고 입구/출구의 일괄 포장, 해킹, 열기 및 연결 지역 보관함 일괄 열기를 추가합니다.</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.7.0</modVersion>
 </ModMetaData>
