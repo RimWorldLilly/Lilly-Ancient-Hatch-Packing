@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
@@ -9,8 +10,8 @@ using Verse.Sound;
 namespace Lilly.AncientHatchPacking
 {
     /// <summary>
-    /// Dialog_EnterPortal의 바닐라 초기화 및 승인 절차를 재사용해 모든 이동 가능 대상의 포장을 시작한다.
-    /// 비공개 멤버는 해당 원본 클래스에 공개 API가 없어 Harmony AccessTools로 접근한다.
+    /// 고대 저장고 출구에서 일괄 포장, 일괄 해킹, 일괄 열기를 실행한다.
+    /// 포장 명단은 바닐라 Dialog_EnterPortal의 수집/승인 흐름을 재사용한다.
     /// </summary>
     internal static class PortalPackingUtility
     {
@@ -23,6 +24,9 @@ namespace Lilly.AncientHatchPacking
         private static readonly MethodInfo TryAcceptMethod =
             AccessTools.Method(typeof(Dialog_EnterPortal), "TryAccept");
 
+        /// <summary>
+        /// 바닐라의 포털 대상 수집과 승인 과정을 사용해 모든 이동 가능 대상의 운반을 시작한다.
+        /// </summary>
         public static void PackEverything(PocketMapExit exit)
         {
             if (exit == null || !exit.Spawned || exit.Map == null)
@@ -38,7 +42,6 @@ namespace Lilly.AncientHatchPacking
 
             try
             {
-                // 바닐라와 동일하게 현재 포털에 남은 대상, 이동 가능한 림, 접근 가능한 물품을 수집한다.
                 Dialog_EnterPortal dialog = new Dialog_EnterPortal(exit);
                 CalculateTransferablesMethod.Invoke(dialog, null);
 
@@ -49,11 +52,23 @@ namespace Lilly.AncientHatchPacking
                     return;
                 }
 
-                // 자동 포장 명령은 실제 이탈 작업까지 시작해야 하므로 림과 물품 모두 최대치로 지정한다.
-                foreach (TransferableOneWay transferable in transferables)
+                // 다른 모드가 출구 사다리까지 포장 대상으로 추가하더라도 포장 명단에서 제거한다.
+                // 진행 중이던 명단에 잘못 들어간 PocketMapExit도 함께 제외한다.
+                for (int i = transferables.Count - 1; i >= 0; i--)
                 {
-                    if (transferable == null || !transferable.HasAnyThing)
+                    TransferableOneWay transferable = transferables[i];
+                    if (transferable == null)
                     {
+                        transferables.RemoveAt(i);
+                        continue;
+                    }
+
+                    transferable.things.RemoveAll(thing =>
+                        thing == null || thing.Destroyed || thing == exit || thing is PocketMapExit);
+
+                    if (!transferable.HasAnyThing)
+                    {
+                        transferables.RemoveAt(i);
                         continue;
                     }
 
@@ -79,6 +94,108 @@ namespace Lilly.AncientHatchPacking
             catch (Exception exception)
             {
                 Log.Error("[Lilly Ancient Hatch Packing] Bulk packing failed: " + exception);
+            }
+        }
+
+        /// <summary>
+        /// 현재 포켓 맵에 있는 일반 해킹 가능 객체를 즉시 해킹한다.
+        /// 이미 해킹되었거나 잠금 상태이거나 원격 전용인 객체는 제외한다.
+        /// </summary>
+        public static void HackEverything(PocketMapExit exit)
+        {
+            if (exit == null || !exit.Spawned || exit.Map == null)
+            {
+                return;
+            }
+
+            int hackedCount = 0;
+            List<Thing> things = exit.Map.listerThings.AllThings.ToList();
+
+            foreach (Thing thing in things)
+            {
+                if (thing == null || thing.Destroyed || !thing.Spawned || thing is MapPortal)
+                {
+                    continue;
+                }
+
+                CompHackable hackable = thing.TryGetComp<CompHackable>();
+                if (hackable == null ||
+                    hackable.IsHacked ||
+                    hackable.LockedOut ||
+                    hackable.Props.onlyRemotelyHackable)
+                {
+                    continue;
+                }
+
+                hackable.HackNow();
+                hackedCount++;
+            }
+
+            SoundDefOf.Tick_High.PlayOneShotOnCamera(null);
+            if (hackedCount > 0)
+            {
+                Messages.Message(
+                    "Lilly_AHP_HackAll_Complete".Translate(hackedCount),
+                    exit,
+                    MessageTypeDefOf.PositiveEvent,
+                    false);
+            }
+            else
+            {
+                Messages.Message(
+                    "Lilly_AHP_HackAll_None".Translate(),
+                    exit,
+                    MessageTypeDefOf.RejectInput,
+                    false);
+            }
+        }
+
+        /// <summary>
+        /// 현재 포켓 맵에 있는 IOpenable 객체 중 실제로 열 수 있는 객체를 모두 연다.
+        /// </summary>
+        public static void OpenEverything(PocketMapExit exit)
+        {
+            if (exit == null || !exit.Spawned || exit.Map == null)
+            {
+                return;
+            }
+
+            int openedCount = 0;
+            List<Thing> things = exit.Map.listerThings.AllThings.ToList();
+
+            foreach (Thing thing in things)
+            {
+                if (thing == null || thing.Destroyed || !thing.Spawned || thing is MapPortal)
+                {
+                    continue;
+                }
+
+                IOpenable openable = thing as IOpenable;
+                if (openable == null || !openable.CanOpen)
+                {
+                    continue;
+                }
+
+                openable.Open();
+                openedCount++;
+            }
+
+            SoundDefOf.Tick_High.PlayOneShotOnCamera(null);
+            if (openedCount > 0)
+            {
+                Messages.Message(
+                    "Lilly_AHP_OpenAll_Complete".Translate(openedCount),
+                    exit,
+                    MessageTypeDefOf.PositiveEvent,
+                    false);
+            }
+            else
+            {
+                Messages.Message(
+                    "Lilly_AHP_OpenAll_None".Translate(),
+                    exit,
+                    MessageTypeDefOf.RejectInput,
+                    false);
             }
         }
     }
