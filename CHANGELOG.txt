@@ -1,3 +1,8 @@
+v1.5.0
+- Architect > Orders bulk packing now scans the entire currently viewed map instead of relying on the vanilla reachable-colony-item candidate list.
+- Ignores stockpile, home-area, and reservation filters when collecting unowned/hostile packable objects.
+- Keeps compatible candidates added by other mods; player-owned objects, pawns, portals, and exits remain excluded.
+
 v1.4.0
 - Added a one-click Pack All command to Architect > Orders.
 - The Architect command targets packable non-pawn objects with no faction owner or a hostile faction owner.
