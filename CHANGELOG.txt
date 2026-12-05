@@ -1,3 +1,6 @@
+v1.3.0
+- Fixed all four Gizmo icon assignments to use the RimWorld 1.7 Command.icon field instead of the nonexistent Command_Action.defaultIcon member.
+
 v1.2.0
 - Added a bulk-open command to the AncientHatch entrance for openable containers in its existing connected pocket map.
 - Fixed GameRoot and HarmonyPath normalization for direct MSBuild/IDE builds and Build.bat.
