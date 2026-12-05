@@ -15,9 +15,4 @@
   <Lilly_AHP_OpenAll_NoPocketMap>The connected storage area has not been generated or no longer exists.</Lilly_AHP_OpenAll_NoPocketMap>
   <Lilly_AHP_OpenAll_Complete>Opened {0} objects.</Lilly_AHP_OpenAll_Complete>
   <Lilly_AHP_OpenAll_None>There are no objects that can be opened.</Lilly_AHP_OpenAll_None>
-  <Lilly_AHP_PackUnownedHostile>Pack All</Lilly_AHP_PackUnownedHostile>
-  <Lilly_AHP_PackUnownedHostile_Desc>Order all packable objects with no faction ownership or hostile faction ownership across the entire currently viewed map to be hauled to the exit, regardless of stockpile, home-area, or reservation filters. Player-owned objects, pawns, portals, and exits are excluded.</Lilly_AHP_PackUnownedHostile_Desc>
-  <Lilly_AHP_PackUnownedHostile_Complete>Added {0} unowned/hostile objects to the packing list.</Lilly_AHP_PackUnownedHostile_Complete>
-  <Lilly_AHP_PackUnownedHostile_None>There are no unowned/hostile objects that can be packed.</Lilly_AHP_PackUnownedHostile_None>
-  <Lilly_AHP_PackUnownedHostile_NoExit>Could not find a map portal to receive packed objects on the current map.</Lilly_AHP_PackUnownedHostile_NoExit>
 </LanguageData>
