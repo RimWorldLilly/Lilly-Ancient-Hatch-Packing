@@ -1,3 +1,8 @@
+v1.7.0
+- Moved the Architect > Orders bulk pack command into the standalone Lilly Bulk Pack & Hack mod.
+- Removed the Architect bulk-pack designator and registration patch from this mod to prevent duplicate commands.
+- Retained the AncientHatchExit packing, hacking, and opening gizmos.
+
 v1.6.0
 - Removed the Architect bulk-packing dependency on the AncientHatchExit defName.
 - The command now selects a MapPortal on the currently viewed map, preferring one with an active loading list and then a PocketMapExit.
