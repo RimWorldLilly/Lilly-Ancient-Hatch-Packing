@@ -127,7 +127,7 @@ namespace Lilly.AncientHatchPacking
                 return;
             }
 
-            if (TransferablesField == null || CalculateTransferablesMethod == null || TryAcceptMethod == null)
+            if (TransferablesField == null || TryAcceptMethod == null)
             {
                 Log.Error("[Lilly Ancient Hatch Packing] Could not find Dialog_EnterPortal members required for Architect bulk packing.");
                 return;
@@ -135,50 +135,13 @@ namespace Lilly.AncientHatchPacking
 
             try
             {
+                // 바닐라 CalculateAndRecacheTransferables는 AllReachableColonyItems를 사용하므로
+                // 홈 영역/예약 등 바닐라 후보 필터를 거치지 않고 현재 맵 전체를 직접 조사한다.
                 Dialog_EnterPortal dialog = new Dialog_EnterPortal(exit);
-                CalculateTransferablesMethod.Invoke(dialog, null);
-
-                var calculatedTransferables = TransferablesField.GetValue(dialog) as List<TransferableOneWay>;
-                if (calculatedTransferables == null)
-                {
-                    Log.Error("[Lilly Ancient Hatch Packing] Dialog_EnterPortal did not create its transferable list.");
-                    return;
-                }
-
-                // 포털이 이전 포장 대기 목록을 재사용하므로, 원본을 직접 수정하지 않도록 복제한다.
                 List<TransferableOneWay> transferables = new List<TransferableOneWay>();
-                foreach (TransferableOneWay original in calculatedTransferables)
-                {
-                    if (original == null || original.things == null || original.things.Count == 0)
-                    {
-                        continue;
-                    }
-
-                    TransferableOneWay copy = new TransferableOneWay();
-                    copy.things.AddRange(original.things);
-                    transferables.Add(copy);
-                }
                 TransferablesField.SetValue(dialog, transferables);
 
-                // 다른 모드가 이미 포털 포장 후보에 추가한 무소유/적대 객체를 우선 보존한다.
                 HashSet<Thing> packTargets = new HashSet<Thing>();
-                foreach (TransferableOneWay transferable in transferables)
-                {
-                    if (transferable == null || transferable.things == null)
-                    {
-                        continue;
-                    }
-
-                    foreach (Thing thing in transferable.things)
-                    {
-                        if (IsUnownedOrHostilePackTarget(thing, map))
-                        {
-                            packTargets.Add(thing);
-                        }
-                    }
-                }
-
-                // 바닐라 후보 목록에서 빠진 무소유/적대 객체도 EverHaulable이면 추가한다.
                 foreach (Thing thing in map.listerThings.AllThings.ToList())
                 {
                     if (thing != null &&
@@ -190,24 +153,7 @@ namespace Lilly.AncientHatchPacking
                     }
                 }
 
-                // Pawn, 플레이어 소유/우호 세력 소유 객체, 포털 및 출구는 후보에서 제거한다.
-                for (int i = transferables.Count - 1; i >= 0; i--)
-                {
-                    TransferableOneWay transferable = transferables[i];
-                    if (transferable == null || transferable.things == null)
-                    {
-                        transferables.RemoveAt(i);
-                        continue;
-                    }
-
-                    transferable.things.RemoveAll(thing => !packTargets.Contains(thing));
-                    if (!transferable.HasAnyThing)
-                    {
-                        transferables.RemoveAt(i);
-                    }
-                }
-
-                // 모드가 허용한 무소유/적대 객체를 바닐라 Transferable 방식으로 추가한다.
+                // 현재 맵에서 발견한 모든 포장 가능 대상을 바닐라 Transferable 형식으로 묶는다.
                 foreach (Thing thing in packTargets)
                 {
                     TransferableOneWay transferable =
@@ -228,15 +174,8 @@ namespace Lilly.AncientHatchPacking
                     }
                 }
 
-                for (int i = transferables.Count - 1; i >= 0; i--)
+                foreach (TransferableOneWay transferable in transferables)
                 {
-                    TransferableOneWay transferable = transferables[i];
-                    if (transferable == null || !transferable.HasAnyThing)
-                    {
-                        transferables.RemoveAt(i);
-                        continue;
-                    }
-
                     transferable.AdjustTo(transferable.GetMaximumToTransfer());
                 }
 
