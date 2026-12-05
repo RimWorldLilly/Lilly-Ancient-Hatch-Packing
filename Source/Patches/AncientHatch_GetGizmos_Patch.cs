@@ -38,7 +38,7 @@ namespace Lilly.AncientHatchPacking.Patches
             {
                 defaultLabel = "Lilly_AHP_OpenAll_ConnectedStorage".Translate(),
                 defaultDesc = "Lilly_AHP_OpenAll_ConnectedStorage_Desc".Translate(),
-                defaultIcon = OpenIcon,
+                icon = OpenIcon,
                 action = () => PortalPackingUtility.OpenEverything(entrance)
             };
         }
