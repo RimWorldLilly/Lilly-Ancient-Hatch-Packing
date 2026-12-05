@@ -110,15 +110,16 @@ namespace Lilly.AncientHatchPacking
                 return;
             }
 
-            PocketMapExit exit = map.listerThings.AllThings
-                .OfType<PocketMapExit>()
-                .FirstOrDefault(candidate =>
-                    candidate.Spawned &&
-                    candidate.Map == map &&
-                    candidate.def != null &&
-                    candidate.def.defName == "AncientHatchExit");
+            // 고대 저장고 전용 Def 검사를 하지 않는다.
+            // 이미 포장 작업이 진행 중인 포털을 우선하고, 그다음 포켓 맵 출구를 우선한다.
+            MapPortal portal = map.listerThings.AllThings
+                .OfType<MapPortal>()
+                .Where(candidate => candidate.Spawned && candidate.Map == map)
+                .OrderByDescending(candidate => candidate.LoadInProgress)
+                .ThenBy(candidate => candidate is PocketMapExit ? 0 : 1)
+                .FirstOrDefault();
 
-            if (exit == null)
+            if (portal == null)
             {
                 Messages.Message(
                     "Lilly_AHP_PackUnownedHostile_NoExit".Translate(),
@@ -136,7 +137,7 @@ namespace Lilly.AncientHatchPacking
             try
             {
                 // 바닐라 및 다른 모드가 추가한 후보를 보조로 읽되, 이 목록만으로 대상을 제한하지 않는다.
-                Dialog_EnterPortal dialog = new Dialog_EnterPortal(exit);
+                Dialog_EnterPortal dialog = new Dialog_EnterPortal(portal);
                 CalculateTransferablesMethod.Invoke(dialog, null);
 
                 var calculatedTransferables = TransferablesField.GetValue(dialog) as List<TransferableOneWay>;
@@ -211,7 +212,7 @@ namespace Lilly.AncientHatchPacking
                 {
                     Messages.Message(
                         "Lilly_AHP_PackUnownedHostile_None".Translate(),
-                        exit,
+                        portal,
                         MessageTypeDefOf.RejectInput,
                         false);
                     return;
@@ -223,7 +224,7 @@ namespace Lilly.AncientHatchPacking
                     SoundDefOf.Tick_High.PlayOneShotOnCamera(null);
                     Messages.Message(
                         "Lilly_AHP_PackUnownedHostile_Complete".Translate(packTargets.Count),
-                        exit,
+                        portal,
                         MessageTypeDefOf.PositiveEvent,
                         false);
                 }
