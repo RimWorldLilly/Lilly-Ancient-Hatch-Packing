@@ -1,3 +1,8 @@
+v1.4.0
+- Added a one-click Pack All command to Architect > Orders.
+- The Architect command targets packable non-pawn objects with no faction owner or a hostile faction owner.
+- Preserves packable targets added by other mods and excludes player-owned objects, pawns, MapPortal objects, and PocketMapExit objects.
+
 v1.3.0
 - Fixed all four Gizmo icon assignments to use the RimWorld 1.7 Command.icon field instead of the nonexistent Command_Action.defaultIcon member.
 
