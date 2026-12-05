@@ -10,6 +10,9 @@
   <Lilly_AHP_HackAll_None>There are no objects that can be hacked.</Lilly_AHP_HackAll_None>
   <Lilly_AHP_OpenAll>Open All</Lilly_AHP_OpenAll>
   <Lilly_AHP_OpenAll_Desc>Open every object that can currently be opened in the ancient complex.</Lilly_AHP_OpenAll_Desc>
+  <Lilly_AHP_OpenAll_ConnectedStorage>Open Connected Storage</Lilly_AHP_OpenAll_ConnectedStorage>
+  <Lilly_AHP_OpenAll_ConnectedStorage_Desc>Open all crates and containers that can be opened in the area connected to this ancient hatch.</Lilly_AHP_OpenAll_ConnectedStorage_Desc>
+  <Lilly_AHP_OpenAll_NoPocketMap>The connected storage area has not been generated or no longer exists.</Lilly_AHP_OpenAll_NoPocketMap>
   <Lilly_AHP_OpenAll_Complete>Opened {0} objects.</Lilly_AHP_OpenAll_Complete>
   <Lilly_AHP_OpenAll_None>There are no objects that can be opened.</Lilly_AHP_OpenAll_None>
 </LanguageData>
