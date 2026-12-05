@@ -138,12 +138,27 @@ namespace Lilly.AncientHatchPacking
                 Dialog_EnterPortal dialog = new Dialog_EnterPortal(exit);
                 CalculateTransferablesMethod.Invoke(dialog, null);
 
-                var transferables = TransferablesField.GetValue(dialog) as List<TransferableOneWay>;
-                if (transferables == null)
+                var calculatedTransferables = TransferablesField.GetValue(dialog) as List<TransferableOneWay>;
+                if (calculatedTransferables == null)
                 {
                     Log.Error("[Lilly Ancient Hatch Packing] Dialog_EnterPortal did not create its transferable list.");
                     return;
                 }
+
+                // 포털이 이전 포장 대기 목록을 재사용하므로, 원본을 직접 수정하지 않도록 복제한다.
+                List<TransferableOneWay> transferables = new List<TransferableOneWay>();
+                foreach (TransferableOneWay original in calculatedTransferables)
+                {
+                    if (original == null || original.things == null || original.things.Count == 0)
+                    {
+                        continue;
+                    }
+
+                    TransferableOneWay copy = new TransferableOneWay();
+                    copy.things.AddRange(original.things);
+                    transferables.Add(copy);
+                }
+                TransferablesField.SetValue(dialog, transferables);
 
                 // 다른 모드가 이미 포털 포장 후보에 추가한 무소유/적대 객체를 우선 보존한다.
                 HashSet<Thing> packTargets = new HashSet<Thing>();
