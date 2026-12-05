@@ -1,0 +1,3 @@
+v1.0.0
+- Added a Pack All gizmo to the Odyssey AncientHatchExit object.
+- Added a Select All Items (Max) button beside Reset in the portal exit dialog.

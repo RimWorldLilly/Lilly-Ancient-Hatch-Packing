@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Lilly_AHP_PackAll>Pack All</Lilly_AHP_PackAll>
+  <Lilly_AHP_PackAll_Desc>Select all available pawns and items at their maximum and start hauling them to the exit.</Lilly_AHP_PackAll_Desc>
+  <Lilly_AHP_SelectAllItemsMax>Select All Items (Max)</Lilly_AHP_SelectAllItemsMax>
+  <Lilly_AHP_PackingStarted>Hauling for all available targets has started.</Lilly_AHP_PackingStarted>
+</LanguageData>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Lilly_AHP_PackAll>일괄 포장</Lilly_AHP_PackAll>
+  <Lilly_AHP_PackAll_Desc>이동 가능한 림과 물품을 모두 최대치로 지정하고 출구로 운반을 시작합니다.</Lilly_AHP_PackAll_Desc>
+  <Lilly_AHP_SelectAllItemsMax>모든 물품 최대 선택</Lilly_AHP_SelectAllItemsMax>
+  <Lilly_AHP_PackingStarted>모든 이동 가능 대상의 포장을 시작했습니다.</Lilly_AHP_PackingStarted>
+</LanguageData>
