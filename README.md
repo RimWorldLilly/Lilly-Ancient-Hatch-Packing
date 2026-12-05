@@ -29,4 +29,4 @@ Building_Casket 및 Building_Crate 계열처럼 IOpenable을 구현하고 CanOpe
 
 Build.bat은 MSBuild에 넘길 게임 및 Harmony 경로를 절대경로로 정규화합니다. 프로젝트를 IDE에서 직접 빌드할 때도 Mod.csproj가 현재 프로젝트 위치를 기준으로 경로를 계산합니다.
 
-> Architect > Orders의 독립형 `일괄 포장` 및 `일괄 해킹` 명령은 별도 모드인 [Lilly Bulk Pack & Hack](../Lilly-Bulk-Pack-Hack)으로 분리되었습니다. 이 모드는 고대 저장고 객체에 붙는 기존 Gizmo 기능을 유지합니다.
+> Architect > Orders의 독립형 `일괄 포장` 및 `일괄 해킹` 명령은 별도 모드(PackageId: `lilly.bulkpackhack`)로 분리되었습니다. 이 저장소는 고대 저장고 객체에 붙는 기존 Gizmo 기능을 유지합니다.
