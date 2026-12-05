@@ -1,3 +1,8 @@
+v1.6.0
+- Removed the Architect bulk-packing dependency on the AncientHatchExit defName.
+- The command now selects a MapPortal on the currently viewed map, preferring one with an active loading list and then a PocketMapExit.
+- Updated the no-portal message and documentation; a MapPortal is still required as the actual hauling destination.
+
 v1.5.0
 - Architect > Orders bulk packing now scans the entire currently viewed map instead of relying on the vanilla reachable-colony-item candidate list.
 - Ignores stockpile, home-area, and reservation filters when collecting unowned/hostile packable objects.
