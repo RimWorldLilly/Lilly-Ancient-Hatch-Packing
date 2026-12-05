@@ -10,8 +10,7 @@ using Verse.Sound;
 namespace Lilly.AncientHatchPacking
 {
     /// <summary>
-    /// 고대 저장고 출구에서 일괄 포장, 일괄 해킹, 일괄 열기를 실행한다.
-    /// 포장 명단은 바닐라 Dialog_EnterPortal의 수집/승인 흐름을 재사용한다.
+    /// 고대 저장고 입구/출구에서 포장, 해킹, 열기 작업을 일괄 실행한다.
     /// </summary>
     internal static class PortalPackingUtility
     {
@@ -53,7 +52,6 @@ namespace Lilly.AncientHatchPacking
                 }
 
                 // 다른 모드가 출구 사다리까지 포장 대상으로 추가하더라도 포장 명단에서 제거한다.
-                // 진행 중이던 명단에 잘못 들어간 PocketMapExit도 함께 제외한다.
                 for (int i = transferables.Count - 1; i >= 0; i--)
                 {
                     TransferableOneWay transferable = transferables[i];
@@ -151,7 +149,7 @@ namespace Lilly.AncientHatchPacking
         }
 
         /// <summary>
-        /// 현재 포켓 맵에 있는 IOpenable 객체 중 실제로 열 수 있는 객체를 모두 연다.
+        /// 출구 사다리가 있는 포켓 맵에서 실제로 열 수 있는 객체를 모두 연다.
         /// </summary>
         public static void OpenEverything(PocketMapExit exit)
         {
@@ -160,8 +158,47 @@ namespace Lilly.AncientHatchPacking
                 return;
             }
 
+            OpenEverything(exit.Map, exit);
+        }
+
+        /// <summary>
+        /// 고대 저장고 입구에 연결된 기존 포켓 맵에서 실제로 열 수 있는 객체를 모두 연다.
+        /// 새로운 포켓 맵을 생성하지 않는다.
+        /// </summary>
+        public static void OpenEverything(AncientHatch entrance)
+        {
+            if (entrance == null || !entrance.Spawned)
+            {
+                return;
+            }
+
+            Map pocketMap = entrance.PocketMap;
+            if (pocketMap == null)
+            {
+                Messages.Message(
+                    "Lilly_AHP_OpenAll_NoPocketMap".Translate(),
+                    entrance,
+                    MessageTypeDefOf.RejectInput,
+                    false);
+                return;
+            }
+
+            OpenEverything(pocketMap, entrance);
+        }
+
+        /// <summary>
+        /// 지정 지역의 IOpenable 객체 중 CanOpen이 참인 객체를 모두 연다.
+        /// Building_Casket 및 Building_Crate 계열 보관함도 이 경로로 처리된다.
+        /// </summary>
+        private static void OpenEverything(Map map, Thing messageTarget)
+        {
+            if (map == null)
+            {
+                return;
+            }
+
             int openedCount = 0;
-            List<Thing> things = exit.Map.listerThings.AllThings.ToList();
+            List<Thing> things = map.listerThings.AllThings.ToList();
 
             foreach (Thing thing in things)
             {
@@ -185,7 +222,7 @@ namespace Lilly.AncientHatchPacking
             {
                 Messages.Message(
                     "Lilly_AHP_OpenAll_Complete".Translate(openedCount),
-                    exit,
+                    messageTarget,
                     MessageTypeDefOf.PositiveEvent,
                     false);
             }
@@ -193,7 +230,7 @@ namespace Lilly.AncientHatchPacking
             {
                 Messages.Message(
                     "Lilly_AHP_OpenAll_None".Translate(),
-                    exit,
+                    messageTarget,
                     MessageTypeDefOf.RejectInput,
                     false);
             }
