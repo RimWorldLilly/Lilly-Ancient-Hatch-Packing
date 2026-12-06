@@ -1,3 +1,7 @@
+v1.8.63
+
+----------------------------------------
+
 v1.8.0
 - Rebuilt the mod to provide only two maximum-selection buttons in the Dialog_EnterPortal window.
 - Added separate maximum selection for non-pawn items and Pawn-category entries (humans, animals, mechanoids, etc.).

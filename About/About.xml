@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>Lilly Ancient Hatch Packing</name>
   <packageId>lilly.ancienthatchpacking</packageId>
@@ -24,5 +24,5 @@
 - 사람·동물 최대치: 사람, 동물, 메카노이드 등 폰(Pawn)으로 분류되는 항목을 각 항목별 최대 전송 수량으로 설정합니다.
 
 각 버튼은 해당 분류에만 적용되며, 기존 초기화 버튼과 다른 분류의 선택 상태는 변경하지 않습니다. 이 모드는 최대 수량 선택 기능만 제공하며, 고대 저장고의 일괄 포장·해킹·열기 기능은 포함하지 않습니다.</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.8.0</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.8.63</modVersion>
 </ModMetaData>
