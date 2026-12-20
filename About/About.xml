@@ -3,26 +3,39 @@
   <name>Lilly Ancient Hatch Packing</name>
   <packageId>lilly.ancienthatchpacking</packageId>
   <author>Lilly</author>
-  <url>https://github.com/RimWorldLilly</url>
-  <supportedVersions>
-    <li>1.7</li>
-  </supportedVersions>
+  <url>https://github.com/RimWorldLilly/Lilly-Ancient-Hatch-Packing</url>
+  <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
-    <li>
-      <packageId>brrainz.harmony</packageId>
-      <displayName>Harmony</displayName>
-      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
-      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
-    </li>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl><downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl></li>
   </modDependencies>
-  <loadAfter>
-    <li>brrainz.harmony</li>
-  </loadAfter>
-  <description>오디세이 고대 저장고 이탈 창의 초기화 버튼 오른쪽에 최대 수량 선택 버튼 2개를 추가합니다.
+  <loadAfter><li>brrainz.harmony</li></loadAfter>
+  <description>RimWorld 1.7 / Odyssey의 고대 저장고 이탈 창(Dialog_EnterPortal)에 물품 종류별 최대 전송 수량 선택 버튼 두 개를 추가하는 편의 모드입니다. 바닐라 초기화 버튼 오른쪽에 표시되며, 기존 선택 상태를 분류별로 빠르게 최대화할 수 있습니다.
 
-- 모든 물품 최대치: 사람·동물·메카노이드 등 폰(Pawn) 계열을 제외한 물품을 각 항목별 최대 전송 수량으로 설정합니다.
-- 사람·동물 최대치: 사람, 동물, 메카노이드 등 폰(Pawn)으로 분류되는 항목을 각 항목별 최대 전송 수량으로 설정합니다.
+[주요 기능]
+• 모든 물품 최대치: Pawn 범주가 아닌 전송 항목만 찾아 각 항목의 최대 전송 가능 수량으로 설정합니다. 일반 아이템, 자원 등 폰이 아닌 물품이 대상입니다.
+• 사람·동물 최대치: ThingCategory.Pawn으로 분류되는 항목만 찾아 최대 전송 가능 수량으로 설정합니다. 사람, 동물, 메카노이드 등 Pawn 범주가 여기에 포함됩니다.
+• 분류별 독립 적용: 두 버튼은 해당 분류의 항목만 변경합니다. 다른 분류의 수량 선택 상태에는 영향을 주지 않습니다.
+• 기존 초기화 버튼 유지: 바닐라 초기화 버튼과 적재·취소 동작은 그대로 사용할 수 있습니다.
 
-각 버튼은 해당 분류에만 적용되며, 기존 초기화 버튼과 다른 분류의 선택 상태는 변경하지 않습니다. 이 모드는 최대 수량 선택 기능만 제공하며, 고대 저장고의 일괄 포장·해킹·열기 기능은 포함하지 않습니다.</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.8.63</modVersion>
+[포함하지 않는 기능]
+• 현재 버전은 이탈 창의 두 가지 최대 수량 선택 기능만 제공합니다.
+• 고대 저장고 입구/출구 Gizmo, 일괄 포장, 일괄 해킹, 일괄 열기, 연결된 포켓맵 관리 기능은 포함하지 않습니다. 해당 기능이 이전 버전에 있었다고 해도 현재 버전의 기능으로 간주하지 마세요.
+
+[의존성]
+• Harmony가 필요합니다.
+• Odyssey DLC의 고대 저장고 이탈 창을 대상으로 합니다.
+
+English
+Adds two maximum-selection buttons to the Dialog_EnterPortal loading window used by the RimWorld 1.7 Odyssey Ancient Hatch.
+
+[Features]
+• All Items Max: sets every non-Pawn transferable entry to its maximum transferable count.
+• People & Animals Max: sets entries whose ThingCategory is Pawn to their maximum transferable count. This includes humans, animals, and mechanoids.
+• Each button changes only its own category; the other category's selection is left unchanged.
+• The vanilla Reset button and normal loading/cancel actions remain available.
+
+This current version only adds the two maximum-selection buttons. It does not include Ancient Hatch entrance/exit gizmos, bulk packing, bulk hacking, bulk opening, or pocket-map management. Harmony and the Odyssey DLC's Ancient Hatch loading dialog are required.
+
+More details &amp; source code: https://github.com/RimWorldLilly/Lilly-Ancient-Hatch-Packing#readme</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.8.66</modVersion>
 </ModMetaData>
