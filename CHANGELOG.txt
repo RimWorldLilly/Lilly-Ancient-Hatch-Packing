@@ -1,3 +1,6 @@
+v1.8.68
+- Update
+
 v1.8.66
 - [문서] About.xml 설명과 저장소 링크를 현재 버전의 Dialog_EnterPortal 내 Pawn/비-Pawn 최대 수량 버튼 두 개에 맞춰 한국어/영어로 재작성
 - [문서] 기본 브랜치 누적 커밋 수에 맞춰 modVersion 패치 번호를 1.8.66으로 정정

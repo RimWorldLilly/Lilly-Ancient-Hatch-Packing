@@ -1,9 +1,10 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>Lilly Ancient Hatch Packing</name>
   <packageId>lilly.ancienthatchpacking</packageId>
   <author>Lilly</author>
   <url>https://github.com/RimWorldLilly/Lilly-Ancient-Hatch-Packing</url>
+  <modIconPath>Lilly_64</modIconPath>
   <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl><downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl></li>
@@ -37,5 +38,5 @@ Adds two maximum-selection buttons to the Dialog_EnterPortal loading window used
 This current version only adds the two maximum-selection buttons. It does not include Ancient Hatch entrance/exit gizmos, bulk packing, bulk hacking, bulk opening, or pocket-map management. Harmony and the Odyssey DLC's Ancient Hatch loading dialog are required.
 
 More details &amp; source code: https://github.com/RimWorldLilly/Lilly-Ancient-Hatch-Packing#readme</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.8.66</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.8.68</modVersion>
 </ModMetaData>
