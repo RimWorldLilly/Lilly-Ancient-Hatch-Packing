@@ -30,7 +30,7 @@ Adds two maximum-selection buttons to the Dialog_EnterPortal loading window used
 
 [Features]
 • All Items Max: sets every non-Pawn transferable entry to its maximum transferable count.
-• People & Animals Max: sets entries whose ThingCategory is Pawn to their maximum transferable count. This includes humans, animals, and mechanoids.
+• People and Animals Max: sets entries whose ThingCategory is Pawn to their maximum transferable count. This includes humans, animals, and mechanoids.
 • Each button changes only its own category; the other category's selection is left unchanged.
 • The vanilla Reset button and normal loading/cancel actions remain available.
 
